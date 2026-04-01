@@ -1,0 +1,1776 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>법무법인 새희망 — 개인회생</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600;700;900&family=Pretendard:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --navy: #1a2744;
+  --navy-deep: #0f1a2e;
+  --navy-light: #2a3d5c;
+  --gold: #c9a96e;
+  --gold-light: #e8d5a8;
+  --gold-glow: #d4b87820;
+  --cream: #faf8f4;
+  --cream-dark: #f0ece4;
+  --warm-gray: #8a8578;
+  --text-dark: #1a1a1a;
+  --text-mid: #4a4a4a;
+  --text-light: #7a7a7a;
+  --success: #2d8a54;
+  --danger: #c44b4b;
+  --card-shadow: 0 2px 20px rgba(26,39,68,0.08);
+  --card-shadow-hover: 0 8px 32px rgba(26,39,68,0.14);
+  --radius: 16px;
+  --nav-height: 72px;
+}
+
+html { font-size: 16px; }
+
+body {
+  font-family: 'Pretendard', -apple-system, sans-serif;
+  background: #e8e4de;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  min-height: 100vh;
+  padding: 20px 0;
+}
+
+.phone-frame {
+  width: 390px;
+  height: 844px;
+  background: var(--cream);
+  border-radius: 40px;
+  overflow: hidden;
+  position: relative;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.3), 0 0 0 1px rgba(0,0,0,0.1);
+}
+
+/* Status Bar */
+.status-bar {
+  height: 54px;
+  background: var(--navy-deep);
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  padding: 0 28px 8px;
+  color: white;
+  font-size: 14px;
+  font-weight: 600;
+  position: relative;
+  z-index: 100;
+}
+
+.status-bar .notch {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 120px;
+  height: 28px;
+  background: black;
+  border-radius: 0 0 20px 20px;
+}
+
+/* Screens Container */
+.screens-container {
+  height: calc(844px - 54px - var(--nav-height));
+  overflow: hidden;
+  position: relative;
+}
+
+.screen {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  overflow-y: auto;
+  overflow-x: hidden;
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 0.35s ease, transform 0.35s ease;
+  pointer-events: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+.screen.active {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: all;
+}
+
+.screen::-webkit-scrollbar { display: none; }
+
+/* Bottom Navigation */
+.bottom-nav {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: var(--nav-height);
+  background: white;
+  border-top: 1px solid rgba(0,0,0,0.06);
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  padding-bottom: 8px;
+  z-index: 100;
+}
+
+.nav-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  cursor: pointer;
+  padding: 6px 12px;
+  border-radius: 12px;
+  transition: all 0.25s ease;
+  border: none;
+  background: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.nav-item svg {
+  width: 24px;
+  height: 24px;
+  stroke: var(--text-light);
+  fill: none;
+  stroke-width: 1.8;
+  transition: all 0.25s ease;
+}
+
+.nav-item span {
+  font-size: 10px;
+  font-weight: 500;
+  color: var(--text-light);
+  transition: all 0.25s ease;
+  letter-spacing: -0.02em;
+}
+
+.nav-item.active svg { stroke: var(--navy); stroke-width: 2.2; }
+.nav-item.active span { color: var(--navy); font-weight: 700; }
+
+/* ═══════════════════════════════════════
+   SCREEN 1: HOME
+   ═══════════════════════════════════════ */
+.home-hero {
+  background: linear-gradient(165deg, var(--navy-deep) 0%, var(--navy) 40%, var(--navy-light) 100%);
+  padding: 32px 24px 40px;
+  position: relative;
+  overflow: hidden;
+}
+
+.home-hero::before {
+  content: '';
+  position: absolute;
+  top: -60px;
+  right: -40px;
+  width: 200px;
+  height: 200px;
+  background: radial-gradient(circle, var(--gold-glow) 0%, transparent 70%);
+  border-radius: 50%;
+}
+
+.home-hero::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 40px;
+  background: linear-gradient(to bottom, transparent, var(--cream));
+  z-index: 1;
+}
+
+.firm-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(201,169,110,0.15);
+  border: 1px solid rgba(201,169,110,0.3);
+  padding: 6px 14px;
+  border-radius: 20px;
+  margin-bottom: 20px;
+}
+
+.firm-badge .dot {
+  width: 6px;
+  height: 6px;
+  background: var(--gold);
+  border-radius: 50%;
+}
+
+.firm-badge span {
+  font-size: 12px;
+  color: var(--gold-light);
+  font-weight: 500;
+  letter-spacing: 0.05em;
+}
+
+.home-hero h1 {
+  font-family: 'Noto Serif KR', serif;
+  font-size: 28px;
+  font-weight: 700;
+  color: white;
+  line-height: 1.4;
+  margin-bottom: 12px;
+}
+
+.home-hero h1 em {
+  font-style: normal;
+  color: var(--gold);
+}
+
+.home-hero p {
+  font-size: 14px;
+  color: rgba(255,255,255,0.6);
+  line-height: 1.7;
+  margin-bottom: 24px;
+}
+
+.hero-cta {
+  display: flex;
+  gap: 10px;
+  position: relative;
+  z-index: 2;
+}
+
+.btn-primary {
+  flex: 1;
+  padding: 16px;
+  background: var(--gold);
+  color: var(--navy-deep);
+  border: none;
+  border-radius: 12px;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s;
+  font-family: inherit;
+}
+
+.btn-primary:active { transform: scale(0.97); }
+
+.btn-secondary {
+  flex: 1;
+  padding: 16px;
+  background: rgba(255,255,255,0.1);
+  color: white;
+  border: 1px solid rgba(255,255,255,0.2);
+  border-radius: 12px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+  font-family: inherit;
+}
+
+.home-content {
+  padding: 24px;
+}
+
+.section-title {
+  font-family: 'Noto Serif KR', serif;
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--text-dark);
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.section-title .accent-line {
+  width: 3px;
+  height: 18px;
+  background: var(--gold);
+  border-radius: 2px;
+}
+
+.stat-cards {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 28px;
+}
+
+.stat-card {
+  background: white;
+  border-radius: var(--radius);
+  padding: 20px 16px;
+  box-shadow: var(--card-shadow);
+  text-align: center;
+}
+
+.stat-card .number {
+  font-family: 'Noto Serif KR', serif;
+  font-size: 28px;
+  font-weight: 900;
+  color: var(--navy);
+  margin-bottom: 4px;
+}
+
+.stat-card .label {
+  font-size: 12px;
+  color: var(--text-light);
+  font-weight: 500;
+}
+
+.quick-menu {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 28px;
+}
+
+.quick-item {
+  background: white;
+  border-radius: var(--radius);
+  padding: 20px;
+  box-shadow: var(--card-shadow);
+  cursor: pointer;
+  transition: all 0.2s;
+  border: none;
+  text-align: left;
+  font-family: inherit;
+  width: 100%;
+}
+
+.quick-item:active { transform: scale(0.97); box-shadow: var(--card-shadow-hover); }
+
+.quick-item .icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  margin-bottom: 12px;
+}
+
+.quick-item .icon.blue { background: #e8eef6; }
+.quick-item .icon.green { background: #e6f4ec; }
+.quick-item .icon.orange { background: #fef3e2; }
+.quick-item .icon.purple { background: #f0e8f7; }
+
+.quick-item h3 {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text-dark);
+  margin-bottom: 4px;
+}
+
+.quick-item p {
+  font-size: 11px;
+  color: var(--text-light);
+  line-height: 1.4;
+}
+
+.trust-banner {
+  background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 100%);
+  border-radius: var(--radius);
+  padding: 24px;
+  color: white;
+  position: relative;
+  overflow: hidden;
+  margin-bottom: 28px;
+}
+
+.trust-banner::after {
+  content: '⚖';
+  position: absolute;
+  right: 16px;
+  bottom: -4px;
+  font-size: 64px;
+  opacity: 0.1;
+}
+
+.trust-banner h3 {
+  font-family: 'Noto Serif KR', serif;
+  font-size: 16px;
+  margin-bottom: 8px;
+}
+
+.trust-banner p {
+  font-size: 13px;
+  opacity: 0.75;
+  line-height: 1.6;
+}
+
+.trust-items {
+  display: flex;
+  gap: 16px;
+  margin-top: 16px;
+}
+
+.trust-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.trust-item .check {
+  width: 18px;
+  height: 18px;
+  background: var(--gold);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 10px;
+  color: var(--navy);
+}
+
+/* Contact Bar */
+.contact-bar {
+  background: white;
+  border-radius: var(--radius);
+  padding: 20px;
+  box-shadow: var(--card-shadow);
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.contact-bar .phone-icon {
+  width: 48px;
+  height: 48px;
+  background: var(--gold);
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  flex-shrink: 0;
+}
+
+.contact-bar .info h4 {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text-dark);
+  margin-bottom: 2px;
+}
+
+.contact-bar .info p {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--navy);
+  letter-spacing: 0.02em;
+}
+
+.contact-bar .info small {
+  font-size: 11px;
+  color: var(--text-light);
+}
+
+.home-footer {
+  text-align: center;
+  padding: 16px;
+  font-size: 11px;
+  color: var(--text-light);
+  line-height: 1.6;
+}
+
+/* ═══════════════════════════════════════
+   SCREEN 2: 자격진단
+   ═══════════════════════════════════════ */
+.screen-header {
+  background: var(--navy-deep);
+  padding: 20px 24px 24px;
+  color: white;
+}
+
+.screen-header h2 {
+  font-family: 'Noto Serif KR', serif;
+  font-size: 22px;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+
+.screen-header p {
+  font-size: 13px;
+  color: rgba(255,255,255,0.55);
+}
+
+.form-body {
+  padding: 24px;
+}
+
+.form-group {
+  margin-bottom: 20px;
+}
+
+.form-group label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-dark);
+  margin-bottom: 8px;
+}
+
+.form-group label .required {
+  color: var(--danger);
+  margin-left: 2px;
+}
+
+.input-wrap {
+  position: relative;
+}
+
+.input-wrap input, .input-wrap select {
+  width: 100%;
+  padding: 14px 16px;
+  border: 1.5px solid #ddd;
+  border-radius: 12px;
+  font-size: 15px;
+  font-family: inherit;
+  background: white;
+  color: var(--text-dark);
+  transition: border-color 0.2s;
+  -webkit-appearance: none;
+}
+
+.input-wrap input:focus, .input-wrap select:focus {
+  outline: none;
+  border-color: var(--navy);
+  box-shadow: 0 0 0 3px rgba(26,39,68,0.08);
+}
+
+.input-wrap .unit {
+  position: absolute;
+  right: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 14px;
+  color: var(--text-light);
+  font-weight: 500;
+}
+
+.input-hint {
+  font-size: 11px;
+  color: var(--text-light);
+  margin-top: 6px;
+  padding-left: 2px;
+}
+
+.divider {
+  height: 1px;
+  background: var(--cream-dark);
+  margin: 24px 0;
+}
+
+.form-section-title {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--navy);
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.form-section-title .num {
+  width: 24px;
+  height: 24px;
+  background: var(--navy);
+  color: white;
+  border-radius: 7px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.btn-full {
+  width: 100%;
+  padding: 17px;
+  background: var(--navy);
+  color: white;
+  border: none;
+  border-radius: 14px;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  font-family: inherit;
+  transition: all 0.2s;
+  margin-top: 8px;
+}
+
+.btn-full:active { transform: scale(0.98); background: var(--navy-deep); }
+
+/* Result Card */
+.result-card {
+  display: none;
+  background: white;
+  border-radius: var(--radius);
+  padding: 24px;
+  margin-top: 20px;
+  box-shadow: var(--card-shadow);
+  border: 2px solid var(--success);
+  animation: slideUp 0.4s ease;
+}
+
+.result-card.show { display: block; }
+.result-card.fail { border-color: var(--danger); }
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.result-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.result-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+}
+
+.result-icon.pass { background: #e6f4ec; }
+.result-icon.fail { background: #fde8e8; }
+
+.result-header h3 {
+  font-family: 'Noto Serif KR', serif;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.result-header h3.pass { color: var(--success); }
+.result-header h3.fail { color: var(--danger); }
+
+.result-details {
+  background: var(--cream);
+  border-radius: 12px;
+  padding: 16px;
+}
+
+.result-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 8px 0;
+  font-size: 13px;
+}
+
+.result-row:not(:last-child) { border-bottom: 1px solid var(--cream-dark); }
+.result-row .label { color: var(--text-light); }
+.result-row .value { font-weight: 600; color: var(--text-dark); }
+
+.result-cta {
+  margin-top: 16px;
+  text-align: center;
+}
+
+.result-cta .btn-gold {
+  display: inline-block;
+  padding: 14px 32px;
+  background: var(--gold);
+  color: var(--navy-deep);
+  border: none;
+  border-radius: 12px;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  font-family: inherit;
+  width: 100%;
+}
+
+/* ═══════════════════════════════════════
+   SCREEN 3: 변제금 계산기
+   ═══════════════════════════════════════ */
+.calc-result {
+  display: none;
+  margin-top: 20px;
+  animation: slideUp 0.4s ease;
+}
+
+.calc-result.show { display: block; }
+
+.calc-main-card {
+  background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 100%);
+  border-radius: var(--radius);
+  padding: 28px 24px;
+  color: white;
+  text-align: center;
+  margin-bottom: 12px;
+}
+
+.calc-main-card .eyebrow {
+  font-size: 12px;
+  opacity: 0.6;
+  margin-bottom: 8px;
+  font-weight: 500;
+}
+
+.calc-main-card .amount {
+  font-family: 'Noto Serif KR', serif;
+  font-size: 36px;
+  font-weight: 900;
+  margin-bottom: 4px;
+}
+
+.calc-main-card .amount small {
+  font-size: 18px;
+  font-weight: 400;
+}
+
+.calc-main-card .sub {
+  font-size: 13px;
+  opacity: 0.5;
+}
+
+.calc-details {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.calc-detail-card {
+  background: white;
+  border-radius: 14px;
+  padding: 18px 14px;
+  box-shadow: var(--card-shadow);
+  text-align: center;
+}
+
+.calc-detail-card .label {
+  font-size: 11px;
+  color: var(--text-light);
+  margin-bottom: 6px;
+}
+
+.calc-detail-card .value {
+  font-family: 'Noto Serif KR', serif;
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--navy);
+}
+
+.calc-detail-card .value small {
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--text-light);
+}
+
+.calc-note {
+  margin-top: 16px;
+  padding: 14px;
+  background: #fff8eb;
+  border-radius: 12px;
+  border-left: 3px solid var(--gold);
+  font-size: 12px;
+  color: var(--text-mid);
+  line-height: 1.6;
+}
+
+/* ═══════════════════════════════════════
+   SCREEN 4: 상담 신청
+   ═══════════════════════════════════════ */
+.consult-types {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.consult-type {
+  flex: 1;
+  padding: 12px;
+  border: 1.5px solid #ddd;
+  border-radius: 12px;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.2s;
+  background: white;
+  font-family: inherit;
+}
+
+.consult-type.selected {
+  border-color: var(--navy);
+  background: var(--navy);
+  color: white;
+}
+
+.consult-type .type-icon { font-size: 20px; margin-bottom: 4px; }
+.consult-type .type-label { font-size: 12px; font-weight: 600; }
+
+.time-slots {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.time-slot {
+  padding: 10px;
+  border: 1.5px solid #ddd;
+  border-radius: 10px;
+  text-align: center;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+  background: white;
+  font-family: inherit;
+  color: var(--text-dark);
+}
+
+.time-slot.selected {
+  border-color: var(--navy);
+  background: var(--navy);
+  color: white;
+}
+
+.time-slot.disabled {
+  opacity: 0.4;
+  pointer-events: none;
+  text-decoration: line-through;
+}
+
+textarea {
+  width: 100%;
+  padding: 14px 16px;
+  border: 1.5px solid #ddd;
+  border-radius: 12px;
+  font-size: 14px;
+  font-family: inherit;
+  resize: none;
+  height: 100px;
+  transition: border-color 0.2s;
+  color: var(--text-dark);
+}
+
+textarea:focus {
+  outline: none;
+  border-color: var(--navy);
+  box-shadow: 0 0 0 3px rgba(26,39,68,0.08);
+}
+
+.privacy-check {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin: 20px 0;
+  cursor: pointer;
+}
+
+.privacy-check input[type="checkbox"] {
+  width: 20px;
+  height: 20px;
+  accent-color: var(--navy);
+  margin-top: 1px;
+  flex-shrink: 0;
+}
+
+.privacy-check label {
+  font-size: 13px;
+  color: var(--text-mid);
+  line-height: 1.5;
+  cursor: pointer;
+}
+
+.privacy-check label u {
+  color: var(--navy);
+  font-weight: 500;
+}
+
+/* Success Modal */
+.modal-overlay {
+  display: none;
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.5);
+  z-index: 200;
+  align-items: center;
+  justify-content: center;
+  padding: 40px;
+}
+
+.modal-overlay.show { display: flex; }
+
+.modal {
+  background: white;
+  border-radius: 24px;
+  padding: 40px 28px;
+  text-align: center;
+  animation: slideUp 0.3s ease;
+  width: 100%;
+}
+
+.modal .success-icon {
+  width: 64px;
+  height: 64px;
+  background: #e6f4ec;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 32px;
+  margin: 0 auto 20px;
+}
+
+.modal h3 {
+  font-family: 'Noto Serif KR', serif;
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--text-dark);
+  margin-bottom: 8px;
+}
+
+.modal p {
+  font-size: 14px;
+  color: var(--text-light);
+  line-height: 1.6;
+  margin-bottom: 24px;
+}
+
+.modal .btn-close {
+  padding: 14px 40px;
+  background: var(--navy);
+  color: white;
+  border: none;
+  border-radius: 12px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+/* ═══════════════════════════════════════
+   SCREEN 5: 서류 체크리스트
+   ═══════════════════════════════════════ */
+.checklist-progress {
+  background: white;
+  border-radius: var(--radius);
+  padding: 20px;
+  margin-bottom: 20px;
+  box-shadow: var(--card-shadow);
+}
+
+.progress-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.progress-header .title {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-dark);
+}
+
+.progress-header .count {
+  font-size: 13px;
+  color: var(--gold);
+  font-weight: 700;
+}
+
+.progress-bar {
+  height: 8px;
+  background: var(--cream-dark);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--gold) 0%, var(--gold-light) 100%);
+  border-radius: 4px;
+  width: 0%;
+  transition: width 0.5s ease;
+}
+
+.checklist-category {
+  margin-bottom: 20px;
+}
+
+.category-title {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--navy);
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.category-title .cat-icon {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+}
+
+.check-item {
+  background: white;
+  border-radius: 12px;
+  padding: 14px 16px;
+  margin-bottom: 8px;
+  box-shadow: 0 1px 8px rgba(0,0,0,0.04);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.check-item:active { transform: scale(0.98); }
+
+.check-item .checkbox {
+  width: 22px;
+  height: 22px;
+  border: 2px solid #ccc;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: all 0.2s;
+}
+
+.check-item.checked .checkbox {
+  background: var(--success);
+  border-color: var(--success);
+}
+
+.check-item.checked .checkbox::after {
+  content: '✓';
+  color: white;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.check-item.checked .item-text { text-decoration: line-through; color: var(--text-light); }
+
+.item-text {
+  flex: 1;
+}
+
+.item-text .name {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-dark);
+  margin-bottom: 2px;
+}
+
+.item-text .desc {
+  font-size: 11px;
+  color: var(--text-light);
+}
+
+.item-badge {
+  font-size: 10px;
+  padding: 3px 8px;
+  border-radius: 6px;
+  font-weight: 600;
+  flex-shrink: 0;
+}
+
+.item-badge.required { background: #fde8e8; color: var(--danger); }
+.item-badge.optional { background: #e8eef6; color: var(--navy); }
+
+.checklist-tip {
+  background: linear-gradient(135deg, #f8f6f2 0%, #f0ece4 100%);
+  border-radius: var(--radius);
+  padding: 20px;
+  margin-top: 8px;
+  margin-bottom: 20px;
+}
+
+.checklist-tip h4 {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text-dark);
+  margin-bottom: 8px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.checklist-tip p {
+  font-size: 12px;
+  color: var(--text-mid);
+  line-height: 1.7;
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.stagger-1 { animation: slideUp 0.5s ease 0.05s both; }
+.stagger-2 { animation: slideUp 0.5s ease 0.1s both; }
+.stagger-3 { animation: slideUp 0.5s ease 0.15s both; }
+.stagger-4 { animation: slideUp 0.5s ease 0.2s both; }
+</style>
+</head>
+<body>
+
+<div class="phone-frame">
+  <!-- Status Bar -->
+  <div class="status-bar">
+    <div class="notch"></div>
+    <span>9:41</span>
+    <span>⦿ ▮▮▮</span>
+  </div>
+
+  <!-- Screens Container -->
+  <div class="screens-container">
+
+    <!-- ══════ SCREEN 1: HOME ══════ -->
+    <div class="screen active" id="screen-home">
+      <div class="home-hero">
+        <div class="firm-badge">
+          <div class="dot"></div>
+          <span>법무법인 새희망</span>
+        </div>
+        <h1>빚의 무게에서<br><em>새 출발</em>로</h1>
+        <p>개인회생 전문 변호사가<br>새로운 시작을 함께합니다</p>
+        <div class="hero-cta">
+          <button class="btn-primary" onclick="switchScreen('consult')">무료 상담 신청</button>
+          <button class="btn-secondary" onclick="switchScreen('diagnosis')">자격 진단하기</button>
+        </div>
+      </div>
+
+      <div class="home-content">
+        <div class="stat-cards stagger-1">
+          <div class="stat-card">
+            <div class="number">2,847</div>
+            <div class="label">누적 성공 건수</div>
+          </div>
+          <div class="stat-card">
+            <div class="number">98.7%</div>
+            <div class="label">인가 결정률</div>
+          </div>
+        </div>
+
+        <div class="section-title">
+          <div class="accent-line"></div>
+          빠른 메뉴
+        </div>
+        <div class="quick-menu stagger-2">
+          <button class="quick-item" onclick="switchScreen('diagnosis')">
+            <div class="icon blue">📋</div>
+            <h3>자격 진단</h3>
+            <p>1분 만에 확인</p>
+          </button>
+          <button class="quick-item" onclick="switchScreen('calculator')">
+            <div class="icon green">🧮</div>
+            <h3>변제금 계산</h3>
+            <p>예상 월 변제액</p>
+          </button>
+          <button class="quick-item" onclick="switchScreen('consult')">
+            <div class="icon orange">💬</div>
+            <h3>상담 신청</h3>
+            <p>무료 전화·방문</p>
+          </button>
+          <button class="quick-item" onclick="switchScreen('checklist')">
+            <div class="icon purple">📎</div>
+            <h3>서류 체크</h3>
+            <p>필요 서류 확인</p>
+          </button>
+        </div>
+
+        <div class="trust-banner stagger-3">
+          <h3>왜 새희망인가요?</h3>
+          <p>15년 경력의 개인회생 전문 변호사가 직접 상담부터 인가결정까지 책임집니다.</p>
+          <div class="trust-items">
+            <div class="trust-item">
+              <div class="check">✓</div>
+              <span>착수금 분납</span>
+            </div>
+            <div class="trust-item">
+              <div class="check">✓</div>
+              <span>성공보수 無</span>
+            </div>
+            <div class="trust-item">
+              <div class="check">✓</div>
+              <span>비밀 보장</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="contact-bar stagger-4">
+          <div class="phone-icon">📞</div>
+          <div class="info">
+            <h4>지금 바로 상담하세요</h4>
+            <p>02-1234-5678</p>
+            <small>평일 09:00 ~ 18:00 (주말·공휴일 휴무)</small>
+          </div>
+        </div>
+
+        <div class="home-footer">
+          법무법인 새희망 | 서울특별시 강남구 테헤란로 123<br>
+          대표변호사 김새희 | 사업자등록번호 123-45-67890
+        </div>
+      </div>
+    </div>
+
+    <!-- ══════ SCREEN 2: 자격진단 ══════ -->
+    <div class="screen" id="screen-diagnosis">
+      <div class="screen-header">
+        <h2>개인회생 자격진단</h2>
+        <p>간단한 정보 입력으로 자격 여부를 확인하세요</p>
+      </div>
+      <div class="form-body">
+        <div class="form-section-title">
+          <div class="num">1</div>
+          기본 정보
+        </div>
+
+        <div class="form-group">
+          <label>고용 형태 <span class="required">*</span></label>
+          <div class="input-wrap">
+            <select id="employment">
+              <option value="">선택하세요</option>
+              <option value="salary">직장인 (급여소득자)</option>
+              <option value="business">자영업자 (영업소득자)</option>
+              <option value="daily">일용직</option>
+              <option value="none">무직</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>월 평균 소득 <span class="required">*</span></label>
+          <div class="input-wrap">
+            <input type="number" id="income" placeholder="0">
+            <span class="unit">만원</span>
+          </div>
+          <div class="input-hint">세전 기준, 부업 소득 포함</div>
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="form-section-title">
+          <div class="num">2</div>
+          부채 정보
+        </div>
+
+        <div class="form-group">
+          <label>총 부채 금액 <span class="required">*</span></label>
+          <div class="input-wrap">
+            <input type="number" id="totalDebt" placeholder="0">
+            <span class="unit">만원</span>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>담보부채 (주택담보대출 등)</label>
+          <div class="input-wrap">
+            <input type="number" id="securedDebt" placeholder="0">
+            <span class="unit">만원</span>
+          </div>
+          <div class="input-hint">없으면 0으로 두세요</div>
+        </div>
+
+        <div class="form-group">
+          <label>가구 구성원 수 <span class="required">*</span></label>
+          <div class="input-wrap">
+            <select id="familySize">
+              <option value="1">1인 (본인만)</option>
+              <option value="2">2인</option>
+              <option value="3">3인</option>
+              <option value="4" selected>4인</option>
+              <option value="5">5인</option>
+              <option value="6">6인 이상</option>
+            </select>
+          </div>
+        </div>
+
+        <button class="btn-full" onclick="diagnose()">자격 진단하기</button>
+
+        <div class="result-card" id="diagnosisResult">
+          <!-- Filled by JS -->
+        </div>
+      </div>
+    </div>
+
+    <!-- ══════ SCREEN 3: 변제금 계산기 ══════ -->
+    <div class="screen" id="screen-calculator">
+      <div class="screen-header">
+        <h2>변제금 계산기</h2>
+        <p>예상 월 변제금액을 미리 확인해보세요</p>
+      </div>
+      <div class="form-body">
+        <div class="form-group">
+          <label>월 평균 소득 <span class="required">*</span></label>
+          <div class="input-wrap">
+            <input type="number" id="calcIncome" placeholder="0">
+            <span class="unit">만원</span>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>가구 구성원 수</label>
+          <div class="input-wrap">
+            <select id="calcFamily">
+              <option value="1">1인</option>
+              <option value="2">2인</option>
+              <option value="3">3인</option>
+              <option value="4" selected>4인</option>
+              <option value="5">5인</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>총 부채 금액 <span class="required">*</span></label>
+          <div class="input-wrap">
+            <input type="number" id="calcDebt" placeholder="0">
+            <span class="unit">만원</span>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>변제 기간</label>
+          <div class="input-wrap">
+            <select id="calcPeriod">
+              <option value="36" selected>3년 (36개월)</option>
+              <option value="48">4년 (48개월)</option>
+              <option value="60">5년 (60개월)</option>
+            </select>
+          </div>
+        </div>
+
+        <button class="btn-full" onclick="calculate()">계산하기</button>
+
+        <div class="calc-result" id="calcResult">
+          <!-- Filled by JS -->
+        </div>
+      </div>
+    </div>
+
+    <!-- ══════ SCREEN 4: 상담 신청 ══════ -->
+    <div class="screen" id="screen-consult">
+      <div class="screen-header">
+        <h2>무료 상담 신청</h2>
+        <p>전문 변호사가 직접 상담해 드립니다</p>
+      </div>
+      <div class="form-body">
+        <div class="form-group">
+          <label>상담 방식 <span class="required">*</span></label>
+          <div class="consult-types">
+            <button class="consult-type selected" onclick="selectType(this)">
+              <div class="type-icon">📞</div>
+              <div class="type-label">전화 상담</div>
+            </button>
+            <button class="consult-type" onclick="selectType(this)">
+              <div class="type-icon">🏢</div>
+              <div class="type-label">방문 상담</div>
+            </button>
+            <button class="consult-type" onclick="selectType(this)">
+              <div class="type-icon">💻</div>
+              <div class="type-label">화상 상담</div>
+            </button>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>성함 <span class="required">*</span></label>
+          <div class="input-wrap">
+            <input type="text" id="consultName" placeholder="홍길동">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>연락처 <span class="required">*</span></label>
+          <div class="input-wrap">
+            <input type="tel" id="consultPhone" placeholder="010-0000-0000">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>희망 상담 시간 <span class="required">*</span></label>
+          <div class="time-slots">
+            <button class="time-slot" onclick="selectTime(this)">10:00</button>
+            <button class="time-slot" onclick="selectTime(this)">11:00</button>
+            <button class="time-slot disabled">12:00</button>
+            <button class="time-slot" onclick="selectTime(this)">14:00</button>
+            <button class="time-slot selected" onclick="selectTime(this)">15:00</button>
+            <button class="time-slot" onclick="selectTime(this)">16:00</button>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>상담 내용 (선택)</label>
+          <textarea placeholder="간단한 상황을 적어주시면 더 정확한 상담이 가능합니다"></textarea>
+        </div>
+
+        <div class="privacy-check">
+          <input type="checkbox" id="privacy" checked>
+          <label for="privacy"><u>개인정보 수집·이용</u>에 동의합니다. 상담 목적으로만 사용되며, 상담 종료 후 즉시 파기됩니다.</label>
+        </div>
+
+        <button class="btn-full" onclick="submitConsult()">상담 신청하기</button>
+      </div>
+
+      <!-- Success Modal -->
+      <div class="modal-overlay" id="consultModal">
+        <div class="modal">
+          <div class="success-icon">✓</div>
+          <h3>상담 신청 완료</h3>
+          <p>영업일 기준 1일 이내에<br>담당 변호사가 연락드리겠습니다.</p>
+          <button class="btn-close" onclick="closeModal()">확인</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══════ SCREEN 5: 서류 체크리스트 ══════ -->
+    <div class="screen" id="screen-checklist">
+      <div class="screen-header">
+        <h2>필요 서류 체크리스트</h2>
+        <p>개인회생 신청에 필요한 서류를 확인하세요</p>
+      </div>
+      <div class="form-body">
+        <div class="checklist-progress">
+          <div class="progress-header">
+            <span class="title">서류 준비 현황</span>
+            <span class="count" id="progressCount">0 / 12</span>
+          </div>
+          <div class="progress-bar">
+            <div class="progress-fill" id="progressFill"></div>
+          </div>
+        </div>
+
+        <div class="checklist-category">
+          <div class="category-title">
+            <div class="cat-icon" style="background:#e8eef6">👤</div>
+            신분 관련
+          </div>
+          <div class="check-item" onclick="toggleCheck(this)">
+            <div class="checkbox"></div>
+            <div class="item-text">
+              <div class="name">주민등록등본</div>
+              <div class="desc">최근 1개월 이내 발급</div>
+            </div>
+            <span class="item-badge required">필수</span>
+          </div>
+          <div class="check-item" onclick="toggleCheck(this)">
+            <div class="checkbox"></div>
+            <div class="item-text">
+              <div class="name">가족관계증명서</div>
+              <div class="desc">상세 증명서로 발급</div>
+            </div>
+            <span class="item-badge required">필수</span>
+          </div>
+          <div class="check-item" onclick="toggleCheck(this)">
+            <div class="checkbox"></div>
+            <div class="item-text">
+              <div class="name">주민등록초본</div>
+              <div class="desc">주소 변동 내역 포함</div>
+            </div>
+            <span class="item-badge required">필수</span>
+          </div>
+        </div>
+
+        <div class="checklist-category">
+          <div class="category-title">
+            <div class="cat-icon" style="background:#e6f4ec">💰</div>
+            소득·재산 관련
+          </div>
+          <div class="check-item" onclick="toggleCheck(this)">
+            <div class="checkbox"></div>
+            <div class="item-text">
+              <div class="name">소득금액증명원</div>
+              <div class="desc">국세청 발급 (최근 2년)</div>
+            </div>
+            <span class="item-badge required">필수</span>
+          </div>
+          <div class="check-item" onclick="toggleCheck(this)">
+            <div class="checkbox"></div>
+            <div class="item-text">
+              <div class="name">급여명세서</div>
+              <div class="desc">최근 3개월분</div>
+            </div>
+            <span class="item-badge required">필수</span>
+          </div>
+          <div class="check-item" onclick="toggleCheck(this)">
+            <div class="checkbox"></div>
+            <div class="item-text">
+              <div class="name">재산세 과세증명</div>
+              <div class="desc">시·군·구청 발급</div>
+            </div>
+            <span class="item-badge required">필수</span>
+          </div>
+          <div class="check-item" onclick="toggleCheck(this)">
+            <div class="checkbox"></div>
+            <div class="item-text">
+              <div class="name">통장 거래내역</div>
+              <div class="desc">전 계좌 최근 1년</div>
+            </div>
+            <span class="item-badge required">필수</span>
+          </div>
+        </div>
+
+        <div class="checklist-category">
+          <div class="category-title">
+            <div class="cat-icon" style="background:#fef3e2">📄</div>
+            부채 관련
+          </div>
+          <div class="check-item" onclick="toggleCheck(this)">
+            <div class="checkbox"></div>
+            <div class="item-text">
+              <div class="name">신용정보조회서</div>
+              <div class="desc">한국신용정보원 발급</div>
+            </div>
+            <span class="item-badge required">필수</span>
+          </div>
+          <div class="check-item" onclick="toggleCheck(this)">
+            <div class="checkbox"></div>
+            <div class="item-text">
+              <div class="name">채무증명서류</div>
+              <div class="desc">각 채권자별 잔액 증명</div>
+            </div>
+            <span class="item-badge required">필수</span>
+          </div>
+          <div class="check-item" onclick="toggleCheck(this)">
+            <div class="checkbox"></div>
+            <div class="item-text">
+              <div class="name">독촉장·소장 사본</div>
+              <div class="desc">받은 것이 있는 경우</div>
+            </div>
+            <span class="item-badge optional">선택</span>
+          </div>
+        </div>
+
+        <div class="checklist-category">
+          <div class="category-title">
+            <div class="cat-icon" style="background:#f0e8f7">🏠</div>
+            기타
+          </div>
+          <div class="check-item" onclick="toggleCheck(this)">
+            <div class="checkbox"></div>
+            <div class="item-text">
+              <div class="name">임대차계약서</div>
+              <div class="desc">현재 거주지</div>
+            </div>
+            <span class="item-badge optional">선택</span>
+          </div>
+        </div>
+
+        <div class="checklist-tip">
+          <h4>💡 서류 준비 팁</h4>
+          <p>대부분의 서류는 <strong>정부24(gov.kr)</strong>에서 온라인 발급이 가능합니다. 방문 상담 시 원본을 지참해 주시면 더욱 빠른 진행이 가능합니다.</p>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /screens-container -->
+
+  <!-- Bottom Navigation -->
+  <div class="bottom-nav">
+    <button class="nav-item active" onclick="switchScreen('home')">
+      <svg viewBox="0 0 24 24"><path d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-4 0a1 1 0 01-1-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 01-1 1h-2z"/></svg>
+      <span>홈</span>
+    </button>
+    <button class="nav-item" onclick="switchScreen('diagnosis')">
+      <svg viewBox="0 0 24 24"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+      <span>자격진단</span>
+    </button>
+    <button class="nav-item" onclick="switchScreen('calculator')">
+      <svg viewBox="0 0 24 24"><path d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>
+      <span>계산기</span>
+    </button>
+    <button class="nav-item" onclick="switchScreen('consult')">
+      <svg viewBox="0 0 24 24"><path d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/></svg>
+      <span>상담신청</span>
+    </button>
+    <button class="nav-item" onclick="switchScreen('checklist')">
+      <svg viewBox="0 0 24 24"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/></svg>
+      <span>서류</span>
+    </button>
+  </div>
+
+</div><!-- /phone-frame -->
+
+<script>
+// Screen Navigation
+const screenMap = {
+  home: 'screen-home',
+  diagnosis: 'screen-diagnosis',
+  calculator: 'screen-calculator',
+  consult: 'screen-consult',
+  checklist: 'screen-checklist'
+};
+
+const navOrder = ['home', 'diagnosis', 'calculator', 'consult', 'checklist'];
+
+function switchScreen(name) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById(screenMap[name]).classList.add('active');
+
+  document.querySelectorAll('.nav-item').forEach((n, i) => {
+    n.classList.toggle('active', navOrder[i] === name);
+  });
+}
+
+// Diagnosis
+function diagnose() {
+  const income = parseInt(document.getElementById('income').value) || 0;
+  const totalDebt = parseInt(document.getElementById('totalDebt').value) || 0;
+  const securedDebt = parseInt(document.getElementById('securedDebt').value) || 0;
+  const familySize = parseInt(document.getElementById('familySize').value);
+
+  if (!income || !totalDebt) {
+    alert('소득과 부채 금액을 입력해주세요.');
+    return;
+  }
+
+  const unsecuredDebt = totalDebt - securedDebt;
+  // 개인회생: 무담보 10억, 담보 15억 이하
+  const eligible = unsecuredDebt <= 100000 && securedDebt <= 150000 && income > 0;
+
+  const minLiving = [116, 194, 249, 305, 360, 414];
+  const livingCost = minLiving[Math.min(familySize - 1, 5)];
+  const disposable = Math.max(income - livingCost, 0);
+
+  const el = document.getElementById('diagnosisResult');
+  el.className = 'result-card show' + (eligible ? '' : ' fail');
+
+  el.innerHTML = `
+    <div class="result-header">
+      <div class="result-icon ${eligible ? 'pass' : 'fail'}">${eligible ? '✓' : '✗'}</div>
+      <h3 class="${eligible ? 'pass' : 'fail'}">${eligible ? '개인회생 신청 가능성이 높습니다' : '추가 검토가 필요합니다'}</h3>
+    </div>
+    <div class="result-details">
+      <div class="result-row">
+        <span class="label">월 소득</span>
+        <span class="value">${income.toLocaleString()}만원</span>
+      </div>
+      <div class="result-row">
+        <span class="label">총 부채</span>
+        <span class="value">${totalDebt.toLocaleString()}만원</span>
+      </div>
+      <div class="result-row">
+        <span class="label">최저생계비 (${familySize}인)</span>
+        <span class="value">${livingCost}만원</span>
+      </div>
+      <div class="result-row">
+        <span class="label">예상 가용소득</span>
+        <span class="value" style="color:${disposable > 0 ? 'var(--success)' : 'var(--danger)'}">${disposable.toLocaleString()}만원</span>
+      </div>
+    </div>
+    <div class="result-cta">
+      <button class="btn-gold" onclick="switchScreen('consult')">무료 상담으로 정확한 진단받기</button>
+    </div>
+  `;
+}
+
+// Calculator
+function calculate() {
+  const income = parseInt(document.getElementById('calcIncome').value) || 0;
+  const debt = parseInt(document.getElementById('calcDebt').value) || 0;
+  const familySize = parseInt(document.getElementById('calcFamily').value);
+  const period = parseInt(document.getElementById('calcPeriod').value);
+
+  if (!income || !debt) {
+    alert('소득과 부채 금액을 입력해주세요.');
+    return;
+  }
+
+  const minLiving = [116, 194, 249, 305, 360];
+  const livingCost = minLiving[Math.min(familySize - 1, 4)];
+  const monthly = Math.max(income - livingCost, 0);
+  const totalRepay = monthly * period;
+  const reduction = debt > 0 ? Math.max(0, Math.round((1 - totalRepay / debt) * 100)) : 0;
+
+  const el = document.getElementById('calcResult');
+  el.className = 'calc-result show';
+  el.innerHTML = `
+    <div class="calc-main-card">
+      <div class="eyebrow">예상 월 변제금</div>
+      <div class="amount">${monthly.toLocaleString()}<small>만원</small></div>
+      <div class="sub">${period}개월간 매월 납부</div>
+    </div>
+    <div class="calc-details">
+      <div class="calc-detail-card">
+        <div class="label">총 변제금액</div>
+        <div class="value">${totalRepay.toLocaleString()}<small>만원</small></div>
+      </div>
+      <div class="calc-detail-card">
+        <div class="label">예상 탕감률</div>
+        <div class="value" style="color:var(--success)">${reduction}<small>%</small></div>
+      </div>
+      <div class="calc-detail-card">
+        <div class="label">변제 기간</div>
+        <div class="value">${period / 12}<small>년</small></div>
+      </div>
+      <div class="calc-detail-card">
+        <div class="label">최저생계비</div>
+        <div class="value">${livingCost}<small>만원</small></div>
+      </div>
+    </div>
+    <div class="calc-note">
+      ⚠️ 본 계산 결과는 참고용이며, 실제 변제금은 법원 심사에 따라 달라질 수 있습니다. 정확한 금액은 전문 변호사 상담을 통해 확인하세요.
+    </div>
+  `;
+}
+
+// Consult
+function selectType(el) {
+  el.parentElement.querySelectorAll('.consult-type').forEach(t => t.classList.remove('selected'));
+  el.classList.add('selected');
+}
+
+function selectTime(el) {
+  el.parentElement.querySelectorAll('.time-slot:not(.disabled)').forEach(t => t.classList.remove('selected'));
+  el.classList.add('selected');
+}
+
+function submitConsult() {
+  const name = document.getElementById('consultName').value;
+  const phone = document.getElementById('consultPhone').value;
+  const privacy = document.getElementById('privacy').checked;
+
+  if (!name || !phone) { alert('성함과 연락처를 입력해주세요.'); return; }
+  if (!privacy) { alert('개인정보 수집·이용에 동의해주세요.'); return; }
+
+  document.getElementById('consultModal').classList.add('show');
+}
+
+function closeModal() {
+  document.getElementById('consultModal').classList.remove('show');
+}
+
+// Checklist
+function toggleCheck(el) {
+  el.classList.toggle('checked');
+  updateProgress();
+}
+
+function updateProgress() {
+  const total = document.querySelectorAll('.check-item').length;
+  const checked = document.querySelectorAll('.check-item.checked').length;
+  document.getElementById('progressCount').textContent = `${checked} / ${total}`;
+  document.getElementById('progressFill').style.width = `${(checked / total) * 100}%`;
+}
+</script>
+
+</body>
+</html>
